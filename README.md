@@ -106,6 +106,9 @@ Optional headers that the API will received.
 - **request.cookies** *object*
 Optional cookies that the API will received.
 
+- **request.sourceIp** *string* _[Since 6.2.0]_
+Optional source IP of the request that the API will received in the `sourceIp` getter. If it's not set, the default `127.0.0.1` is used. Requires [@janiscommerce/api](https://www.npmjs.com/package/@janiscommerce/api) 8.3.0 or greater.
+
 - **response** *object*
 The response. This field is required.
 
