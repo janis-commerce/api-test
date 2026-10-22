@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-10-22
+### Added
+- New rule property `request.sourceIp` to set the API `sourceIp`. Defaults to `127.0.0.1`
+
+### Changed
+- Update [@janiscommerce/api](https://www.npmjs.com/package/@janiscommerce/api) to version 8.3.0
+
 ## [6.1.0] - 2025-12-16
 ### Added
 - New property `isExport` to indicate that the API is used for exporting with Batch new Export feature.
