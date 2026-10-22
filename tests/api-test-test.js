@@ -545,4 +545,39 @@ describe('APITest', async () => {
 		}
 	}]);
 
+	class APISourceIpClass extends API {
+
+		async process() {
+			this
+				.setBody({
+					sourceIpType: typeof this.sourceIp,
+					sourceIp: this.sourceIp
+				})
+				.setCode(200);
+		}
+	}
+
+	APITestCaller(APISourceIpClass, [{
+		description: 'Should pass the request sourceIp to the API',
+		request: {
+			sourceIp: '203.0.113.10'
+		},
+		response: {
+			code: 200,
+			body: {
+				sourceIpType: 'string',
+				sourceIp: '203.0.113.10'
+			}
+		}
+	}, {
+		description: 'Should pass the default sourceIp to the API when request sourceIp is not set',
+		response: {
+			code: 200,
+			body: {
+				sourceIpType: 'string',
+				sourceIp: '127.0.0.1'
+			}
+		}
+	}]);
+
 });
